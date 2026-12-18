@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ash Warden — an open-hand card duel in three lanes</title>
+<meta name="description" content="The Ash Warden: an original, offline card game. It lays its hand face-up on the cold table — read it, counter it, claim the Flame, Tide and Briar lanes, and take its embers.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-label="The Ash Warden game table">
+    <div id="ambient"></div>
+
+    <!-- ======================= the duel table ======================= -->
+    <section id="table-screen" class="screen hidden">
+      <header id="topbar">
+        <div class="brand"><span class="brand-mark" id="brand-mark"></span> THE ASH <span>WARDEN</span></div>
+        <div id="turn-indicator">Turn 1 — Your move</div>
+        <div class="topbar-actions">
+          <button id="help-button" class="chip-button" type="button">? How to play</button>
+          <button id="sound-button" class="chip-button" type="button">Sound: on</button>
+          <button id="quit-button" class="chip-button" type="button">Title</button>
+        </div>
+      </header>
+
+      <div id="table-main">
+        <div id="arena">
+          <div id="warden-row" class="hero-row">
+            <div id="warden-panel" class="hero-panel foe"></div>
+            <div id="warden-hand" class="hand-row foe-hand" aria-label="The Ash Warden's face-up hand"></div>
+          </div>
+
+          <div id="lanes" aria-label="The three lanes"></div>
+
+          <div id="player-row" class="hero-row">
+            <div id="player-panel" class="hero-panel you"></div>
+            <div id="player-hand" class="hand-row your-hand" aria-label="Your hand"></div>
+          </div>
+        </div>
+
+        <aside id="sidebar">
+          <div id="intent-box">
+            <div class="sidebar-title">Warden's intent</div>
+            <p id="intent-text"></p>
+          </div>
+          <div id="log-box">
+            <div class="sidebar-title">Battle log</div>
+            <ol id="battle-log"></ol>
+          </div>
+          <div id="suit-cycle"></div>
+          <div id="action-box">
+            <p id="action-hint">Pick a glowing card, then a lane.</p>
+            <button id="cast-button" class="big-button hidden" type="button">Cast spell</button>
+            <button id="mulligan-button" class="big-button secondary hidden" type="button">Mulligan: pick cards to redraw</button>
+            <button id="end-turn-button" class="big-button" type="button">End turn ⏎</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= title screen ======================= -->
+    <section id="title-screen" class="screen">
+      <div class="title-inner">
+        <div class="title-kicker">A cold table, a heap of embers, three furnace lanes</div>
+        <h1 class="game-title">THE ASH WARDEN</h1>
+        <div class="game-subtitle">▲ FLAME &nbsp;·&nbsp; ● TIDE &nbsp;·&nbsp; ✦ BRIAR</div>
+        <p class="title-blurb">
+          It does not hide its cards — every challenger brings the same deck, and it has
+          seen every card. Lose, and your embers are its. Win, and it pushes the whole
+          heap across the table, then rises and gives you its seat.
+        </p>
+        <div id="title-fan" aria-hidden="true"></div>
+        <div class="difficulty-row" role="group" aria-label="Difficulty">
+          <button class="difficulty-button" data-difficulty="story" type="button"><strong>Story</strong><span>The embers are still warm · 16 HP</span></button>
+          <button class="difficulty-button selected" data-difficulty="duel" type="button"><strong>Duel</strong><span>Across the table · 20 HP</span></button>
+          <button class="difficulty-button" data-difficulty="nightmare" type="button"><strong>Nightmare</strong><span>The furnace wide open · 24 HP</span></button>
+        </div>
+        <div class="title-actions">
+          <button id="start-button" class="big-button start" type="button">Begin the duel</button>
+          <button id="title-help-button" class="big-button secondary" type="button">How to play</button>
+        </div>
+        <p class="title-controls">Mouse: click a card, then a lane or target &nbsp;·&nbsp; Keys: 1–7 pick a card, Q/W/E lanes, Space end turn, H help, M mute</p>
+      </div>
+    </section>
+
+    <!-- ======================= help overlay ======================= -->
+    <section id="help-screen" class="screen overlay hidden">
+      <div class="help-card">
+        <h2>How to play The Ash Warden</h2>
+        <div class="help-columns">
+          <div>
+            <h3>Perfect information</h3>
+            <p>You are the <strong>Ember Challenger</strong> at 20 HP; the Warden's HP varies by difficulty. Its hand, deck count and discard are <strong>always public</strong> — and you share the same 25-card deck list, so count what is still coming. You move first, and may <strong>mulligan any subset</strong> of your opening hand once.</p>
+            <h3>Your turn</h3>
+            <p><strong>Ember</strong> grows by 1 each turn (cap 8) and refills; you draw a card (not on turn 1). Click a glowing card, then a lane. Click a ready creature to see the <strong>full settled outcome</strong> of its attack before you commit.</p>
+            <h3>The three lanes</h3>
+            <p>▲ Flame · ● Tide · ✦ Briar. A creature must fight the enemy <strong>in its own lane</strong>; an empty lane means it strikes the hero — unless a <strong>Guard</strong> intercepts. Playing into your own faction's lane grants <strong>Resonance +1/+1</strong>. Lane choice is the game: resonance and the suit bonus rarely come together.</p>
+          </div>
+          <div>
+            <h3>The faction circle</h3>
+            <p><span class="suit-word flame">Flame</span> burns <span class="suit-word briar">Briar</span>, <span class="suit-word briar">Briar</span> drinks <span class="suit-word tide">Tide</span>, <span class="suit-word tide">Tide</span> drowns <span class="suit-word flame">Flame</span>. The <strong>attacker</strong> deals <strong>+2</strong> into a faction it beats; counterattacks and hero strikes never do. Combat is simultaneous — a dying defender still strikes back.</p>
+            <h3>Keywords</h3>
+            <ul class="keyword-list">
+              <li><strong>Rush</strong> — attacks the turn it is played.</li>
+              <li><strong>Pierce</strong> — overflow past a defender strikes the hero.</li>
+              <li><strong>Shield</strong> — negates the next damage instance, then breaks.</li>
+              <li><strong>Guard</strong> — redirects hero attacks from empty lanes onto itself; the defender picks which Guard.</li>
+              <li><strong>Blast / Mend / Draw</strong> — trigger on entry, in that order.</li>
+            </ul>
+            <h3>Relics &amp; the intent panel</h3>
+            <p>Overcharge, Second Wind and Wildfire need no target — timing is the decision. The sidebar lists what the Warden can afford next turn and the most damage it can deal if you pass (Nightmare hides that number). A full hand burns drawn cards face-up; an empty deck burns you with growing fatigue.</p>
+          </div>
+        </div>
+        <button id="help-close-button" class="big-button" type="button">Back to the table</button>
+      </div>
+    </section>
+
+    <!-- ======================= win / loss screens ======================= -->
+    <section id="end-screen" class="screen overlay hidden">
+      <div class="end-inner">
+        <div id="end-kicker">The cold table falls silent</div>
+        <h2 id="end-title">VICTORY</h2>
+        <p id="end-blurb"></p>
+        <div id="end-stats"></div>
+        <div class="title-actions">
+          <button id="rematch-button" class="big-button start" type="button">Duel again</button>
+          <button id="end-title-button" class="big-button secondary" type="button">Title screen</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="effects-layer"></div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
